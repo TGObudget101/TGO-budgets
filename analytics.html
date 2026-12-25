@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <title>Your Everyday Budget</title>
+</head>
+<!-- Keep the tag in an empty document with no app forms, links, text or URL parameters. -->
+<body>
+<script>
+    function startAnalytics(tagUrl, source) {
+        const id = new URL(tagUrl).searchParams.get("id");
+        window.dataLayer = [];
+        function gtag() { window.dataLayer.push(arguments); }
+
+        // Deny automatic interaction and user-data detectors, including scroll on
+        // this empty frame. Only the explicit app events need to be measured.
+        gtag("policy", "all", (_container, permission) =>
+            !permission.startsWith("detect_") &&
+            permission !== "read_dom_elements" && permission !== "access_local_storage"
+        );
+        gtag("consent", "default", {
+            analytics_storage: "granted",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+        });
+
+        // Set these before 'js' so even the first hit has safe campaign and page data.
+        const settings = {
+            send_page_view: false,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            cookie_expires: 0,
+            cookie_domain: "none",
+            cookie_prefix: "tgo",
+            page_location: "https://tgobudget101.github.io/TGO-budgets/",
+            page_referrer: "",
+            page_title: "Your Everyday Budget"
+        };
+        if (source) {
+            settings.campaign_source = source;
+            settings.campaign_medium = "Link";
+            settings.campaign_name = "TGO-Budget";
+        }
+        gtag("set", settings);
+        gtag("js", new Date());
+
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.referrerPolicy = "no-referrer";
+        tag.src = tagUrl;
+        document.head.append(tag);
+
+        return {
+            send(name, params) {
+                gtag("event", name, { send_to: id, ...params });
+            },
+            stop() {
+                window["ga-disable-" + id] = true;
+                for (const cookie of document.cookie.split(";")) {
+                    const name = cookie.trim().split("=")[0];
+                    if (name === "tgo_ga" || name.startsWith("tgo_ga_")) {
+                        document.cookie = name + "=; Max-Age=0; Path=/";
+                    }
+                }
+            }
+        };
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Your Everyday Budget</title>
+        <!-- GA4. Only the local consent controller loads until analytics is accepted. -->
+        <script src="analytics.js" defer
+            data-google-tag="https://www.googletagmanager.com/gtm.js?id=G-XPTRJB8V3G"></script>
+        <script src="script.js" defer></script>
+        <script src="allowance.js" defer></script>
+        <script src="investments.js" defer></script>
+        <script src="report.js" defer></script>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+
+    <!-- =====================================
+         PAGE NAVIGATION
+    ====================================== -->
+    <nav class="page-tabs">
+
+        <button
+            type="button"
+            class="page-tab active"
+            data-page="incomeExpensesPage"
+        >
+            Income & Expenses
+        </button>
+
+        <button
+            type="button"
+            class="page-tab"
+            data-page="allowancePage"
+        >
+            Bank Allocation
+        </button>
+
+        <button
+            type="button"
+            class="page-tab"
+            data-page="payAllocationPage"
+        >
+            Pay Allocation
+        </button>
+
+        <button type="button" class="page-tab" data-page="investmentPage">
+            Investment Goals
+        </button>
+
+        <button type="button" class="page-tab" data-page="reportPage">
+            Generate Report
+        </button>
+
+        <button type="button" class="page-tab" data-page="howToUsePage">
+            How to Use
+        </button>
+
+    </nav>
+
+
+    <!-- =====================================
+         INCOME AND EXPENSES SCREEN
+    ====================================== -->
+   <main
+    id="incomeExpensesPage"
+    class="app-page"
+>
+
+    <!-- ==============================
+         PEOPLE
+    ============================== -->
+    <aside id="peoplePanel">
+
+        <button
+            type="button"
+            id="addPersonBtn"
+        >
+            Add Person
+        </button>
+
+        <div id="peopleList"></div>
+
+    </aside>
+
+
+    <h1>Let's get started on building your budget</h1>
+
+       
+<!-- Action Buttons -->
+<button id="addIncomeBtn">
+    Add Income
+</button>
+
+<button id="addExpenseBtn">
+    Add Expense
+</button>
+
+<button type="button" id="addSavingsBtn">
+    Add Savings
+</button>
+
+<button id="resetBtn">
+    Reset Budget
+</button>
+
+
+
+        
+
+<!-- Income Table -->
+<section class="budget-section">
+
+    <h2>Income</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Owner</th>
+                <th>Description</th>
+                <th>Frequency</th>
+                <th id="incomeSplitHeading">Split</th>
+                <th>Total Amount</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="incomeTableBody"></tbody>
+
+    </table>
+
+</section>
+
+
+
+
+<!-- Expense Table -->
+<section class="budget-section">
+
+    <h2>Expenses</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Owner</th>
+                <th>Description</th>
+                <th>Frequency</th>
+                <th id="expenseSplitHeading">Split</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="expenseTableBody"></tbody>
+
+    </table>
+
+</section>
+
+
+<!-- ==============================
+     SAVINGS TABLE
+============================== -->
+
+<section class="budget-section">
+
+    <h2>Savings</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Owner</th>
+                <th>Description</th>
+                <th>Frequency</th>
+                <th id="savingsSplitHeading">Split</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="savingsTableBody"></tbody>
+
+    </table>
+
+</section>
+
+
+       
+
+
+
+        
+
+    </main>
+
+
+    <!-- =====================================
+         BANK ALLOCATION SCREEN
+    ====================================== -->
+    <main
+        id="allowancePage"
+        class="app-page"
+        hidden
+    >
+
+        <h1>Bank Allocation</h1>
+
+        <p>By keeping your expenses in separate accounts, you are less likely to overspend.</p>
+
+        <aside class="budget-reminder">
+            <strong>Do not pay for extra accounts just to separate your expenses.</strong>
+            Some banks offer multiple chequing accounts with no monthly fees.
+            It’s your responsibility to compare options, check transaction fees and account
+            conditions, and choose a free option that works for you.
+        </aside>
+
+        <section class="budget-section allowance-setup">
+            <div class="allowance-header">
+                <h2>Expense accounts</h2>
+                <button type="button" id="addAccountBtn">+ Add account</button>
+            </div>
+            <p id="allowanceHelp">
+                Drag an expense between accounts, or select it and then choose its destination.
+                Drop it outside the accounts to mark it unassigned.
+                Edit an account name directly or choose Merge to move all its expenses.
+            </p>
+            <div class="allowance-board">
+                <section>
+                    <h3>Expenses <span id="expenseCount"></span></h3>
+                    <div id="expenseAssignments"></div>
+                </section>
+                <section>
+                    <h3>Accounts <span id="accountCount"></span></h3>
+                    <div id="accountCards"></div>
+                </section>
+            </div>
+            <div class="allowance-actions">
+                <p id="allowanceNotice" role="status"></p>
+                <button type="button" id="generateAllowanceBtn" aria-controls="allowanceResults">
+                    Generate Bank Allocation Flowchart
+                </button>
+            </div>
+        </section>
+
+        <div id="allowanceResults" hidden tabindex="-1"></div>
+
+    </main>
+
+
+    <!-- =====================================
+     PAY ALLOCATION SCREEN
+====================================== -->
+<main
+    id="payAllocationPage"
+    class="app-page"
+    hidden
+>
+
+    <h1>Pay Allocation</h1>
+
+    <button
+        type="button"
+        id="generatePayAllocationBtn"
+    >
+        Generate Pay Allocation Plan
+    </button>
+
+</main>
+
+
+    <main id="investmentPage" class="app-page" hidden>
+        <h1>Investment Goals</h1>
+        <p>One retirement goal is to save enough for a low-risk fund’s earnings to cover your
+            withdrawals while your invested balance keeps growing.</p>
+
+        <aside class="retirement-example" aria-labelledby="retirementExampleTitle">
+            <h2 id="retirementExampleTitle">Withdrawing $50,000 a year at a 3% return</h2>
+            <p>At a steady 3% annual return, you’d need about <strong>$1,666,667</strong> to
+                break even after a $50,000 withdrawal at the end of each year. Investing more
+                leaves room for growth.</p>
+            <p>For example, <strong>$1,700,000</strong> would earn $51,000 in the first year.
+                After withdrawing $50,000, you’d have <strong>$1,701,000</strong> left.
+                With the same return and withdrawal, you’d end year two with <strong>$1,702,030</strong>.</p>
+            <small>This example assumes tax-free growth, no fees and no additional deposits.
+                Even low-risk funds can lose value. Inflation reduces purchasing power.</small>
+        </aside>
+
+        <form id="investmentForm" class="budget-section" autocomplete="off">
+            <h2>Your investment plan</h2>
+            <div class="investment-fields">
+                <div class="investment-basics">
+                    <label>Starting amount ($)
+                        <input id="investmentStart" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" />
+                    </label>
+                    <label>Annual return (%)
+                        <input id="investmentReturn" type="number" step="any" autocomplete="off" placeholder="e.g. 8" required />
+                    </label>
+                    <label>Years
+                        <input id="investmentYears" type="number" inputmode="numeric" min="1" max="1000" step="1" autocomplete="off" placeholder="e.g. 20" required />
+                    </label>
+                </div>
+                <div class="investment-schedule">
+                    <label>Contribution amount ($)
+                        <input id="investmentDeposit" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" />
+                    </label>
+                    <label>Contribution frequency
+                        <select id="depositFrequency" autocomplete="off"></select>
+                    </label>
+                </div>
+                <div class="investment-schedule">
+                    <label>Withdrawal amount ($)
+                        <input id="investmentWithdrawal" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" />
+                    </label>
+                    <label>Withdrawal frequency
+                        <select id="withdrawalFrequency" autocomplete="off"></select>
+                    </label>
+                </div>
+                <p>Enter the amount for one payment. Leave unused amounts blank. This calculator is separate from your budget.</p>
+            </div>
+            <div class="allowance-actions">
+                <p id="investmentError" role="alert" hidden></p>
+                <button type="submit" id="generateInvestmentBtn">Generate Projection</button>
+                <button type="reset" id="clearInvestmentBtn">Clear</button>
+            </div>
+        </form>
+
+        <section id="investmentResults" class="budget-section" aria-labelledby="investmentHeading" hidden>
+            <h2 id="investmentHeading" tabindex="-1"></h2>
+            <div id="withdrawalStatus" hidden></div>
+            <dl id="investmentTotals"></dl>
+            <figure id="investmentChart">
+                <figcaption>Projected balance by year</figcaption>
+                <div id="investmentPlot"></div>
+            </figure>
+            <details id="investmentDetails">
+                <summary>Year-by-year breakdown</summary>
+                <div class="investment-table" tabindex="0" role="region" aria-label="Annual amounts in Canadian dollars">
+                    <table>
+                        <thead><tr>
+                            <th>Year</th><th>Contributions</th><th>Growth</th>
+                            <th>Withdrawn</th><th>End balance</th>
+                        </tr></thead>
+                        <tbody id="investmentRows"></tbody>
+                    </table>
+                </div>
+            </details>
+            <p class="investment-note">
+                This projection assumes tax-free growth through a government-registered plan
+                and a constant effective annual return. Payments occur at the end of each period,
+                with contributions first when payments coincide. Actual returns vary.
+                The projection excludes fees and inflation.
+            </p>
+        </section>
+    </main>
+
+    <main id="reportPage" class="app-page" hidden>
+        <h1>Generate Report</h1>
+        <section class="budget-section report-card">
+            <h2>Your Everyday Budget</h2>
+            <p>Download a PDF using your current budget. Each section starts on a new page.</p>
+            <ol>
+                <li><strong>Title page &amp; index</strong>Names, report date and page numbers</li>
+                <li><strong>Bank Allocation</strong>Account transfers and expenses for each paycheque</li>
+                <li><strong>Pay Allocation</strong>Deductions, remaining balances and extra paycheques</li>
+                <li><strong>The Power of Long-Term Investing</strong>A 40-year chart comparing weekly contributions and investment growth</li>
+            </ol>
+            <aside class="budget-reminder">
+                <strong>Double-check your numbers.</strong>
+                This report helps you plan your budget, but you’re ultimately responsible for your finances.
+                Check the amounts against your pay stubs, bills and bank statements before moving money.
+            </aside>
+            <div class="allowance-actions">
+                <p id="reportStatus" role="status"></p>
+                <button type="button" id="generateReportBtn">Generate PDF Report</button>
+            </div>
+        </section>
+    </main>
+
+    <main id="howToUsePage" class="app-page" hidden>
+        <h1>How to Use</h1>
+        <p class="guide-intro">Start with your income and expenses, group your bills into accounts,
+            then review each paycheque and download your report.</p>
+
+        <div class="guide-tools">
+            <input type="search" id="guideSearch" autocomplete="off" aria-label="Search instructions"
+                   placeholder="Search for a topic, like savings or credit cards" />
+            <button type="button" id="toggleGuide">Expand all</button>
+        </div>
+        <p id="guideStatus" role="status"></p>
+
+        <section class="budget-section guide-section">
+            <header>
+                <h2>Income &amp; Expenses</h2>
+                <button type="button" data-open-page="incomeExpensesPage">Open section →</button>
+            </header>
+            <details open>
+                <summary>Set up your first budget</summary>
+                <ol>
+                    <li>Select <strong>Add Person</strong>, enter a name and select <strong>Add</strong>.
+                        You can add up to two people.</li>
+                    <li>Select <strong>Add Income</strong>. Enter a description and the amount you receive
+                        each time. Choose the person and pay frequency, then select <strong>Add</strong>.
+                        Repeat for each income source.</li>
+                    <li>Select <strong>Add Expense</strong> for each bill. Enter the full bill amount,
+                        select who pays it and choose how often it comes due. Check <strong>Essential</strong>
+                        to put it ahead of other expenses.</li>
+                    <li>Use <strong>Add Savings</strong> for each savings goal. Check the three tables
+                        for the correct owners, amounts and frequencies.</li>
+                </ol>
+                <p class="guide-example">If you earn $1,500 every two weeks and pay $1,000 in monthly rent,
+                    enter $1,500 as Bi-Weekly income and $1,000 as a Monthly expense.
+                    The app calculates the $500 rent deduction per paycheque.</p>
+                <p><strong>Leave room for variable expenses.</strong> Food and gas costs can change
+                    from week to week. Budget a little more than you usually spend to help avoid
+                    running short. For example, if groceries average $100 a week, you could enter
+                    $110 and choose <strong>Weekly</strong>.</p>
+            </details>
+            <details>
+                <summary>Choose the right frequency</summary>
+                <p>Enter the amount for one payment. Choose <strong>Weekly</strong> for every week,
+                    <strong>Bi-Weekly</strong> for every two weeks (26 pays a year), or
+                    <strong>Twice a Month</strong> for two fixed payments each month (24 a year).</p>
+                <p><strong>Monthly</strong> means every month, <strong>Bi-Monthly</strong> every two months,
+                    <strong>Quarterly</strong> every three months, <strong>Semi Annually</strong> every six months
+                    and <strong>Annually</strong> once a year.</p>
+            </details>
+            <details>
+                <summary>Split income, bills or savings between two people</summary>
+                <p>Enter the total once and check both names under <strong>Select Person</strong>.
+                    The split starts at 50/50. Change either person's dollar amount or percentage
+                    and the other share updates automatically. The two amounts must add up to the total.</p>
+                <p>For a $1,000 bill, enter 60% for one person. The <strong>Split</strong> column
+                    shows $600 and $400 in the same order as the names under <strong>Owner</strong>.
+                    Choose only one person to assign them the full amount.</p>
+            </details>
+            <details>
+                <summary>Add savings and choose a priority</summary>
+                <p>Select <strong>Add Savings</strong>, describe your goal and enter the contribution per
+                    payment or use the calculator. Select the owner, frequency and <strong>Savings Priority</strong>.</p>
+                <ul>
+                    <li><strong>Pay before all expenses</strong> sets money aside first.</li>
+                    <li><strong>Pay after essential expenses</strong> covers essential bills first,
+                        then savings, then other bills.</li>
+                    <li><strong>Pay after all expenses</strong> places the contribution last.</li>
+                </ul>
+                <p>Select <strong>Add</strong> to save the contribution. Priority controls the order of
+                    deductions. A contribution can still produce a shortfall.</p>
+            </details>
+            <details>
+                <summary>Calculate monthly savings from a goal and date</summary>
+                <ol>
+                    <li>In Add Savings or Edit Savings, select <strong>Savings Calculator</strong>.
+                        Enter the total you want to save and the date you need it.</li>
+                    <li>Review the dates. Both today and your goal date round up to the first of the
+                        following month. The plan needs at least two monthly deposits. If the date is too
+                        early, choose the suggested date or a later one.</li>
+                    <li>Select <strong>OK</strong> to fill in the monthly amount and set the frequency to
+                        Monthly. <strong>Cancel</strong> keeps your previous entries. Finish with
+                        <strong>Add</strong> or <strong>Update</strong>.</li>
+                </ol>
+                <p class="guide-example">For a $1,000 goal from June 15 to September 15, the calculator
+                    uses July 1 through September, stopping before October 1. It rounds up to three
+                    deposits of $333.34.</p>
+                <p>The calculator fills in a recurring amount. Edit or delete the savings entry when
+                    you reach your goal.</p>
+            </details>
+            <details>
+                <summary>Edit or delete an entry or person</summary>
+                <p>Select a table row to change its details. Choose <strong>Update</strong> to save,
+                    <strong>Close</strong> to discard changes, or <strong>Delete</strong> to remove
+                    the entry immediately.</p>
+                <p>Select a person's name to rename them. If you confirm <strong>Delete</strong>,
+                    their individual entries are removed and the other person takes on 100% of shared entries.</p>
+            </details>
+            <details>
+                <summary>Find saved data or reset the budget</summary>
+                <p>The app saves your budget and account settings in this browser on this device.
+                    Return to the same site and browser profile to find them. Clearing site data
+                    removes the saved budget.</p>
+                <p><strong>Reset Budget</strong> clears all people, income, expenses, savings and bank
+                    account settings once you confirm. Download a report first if you want a record.
+                    A PDF cannot restore the budget.</p>
+            </details>
+        </section>
+
+        <section class="budget-section guide-section">
+            <header>
+                <h2>Bank Allocation</h2>
+                <button type="button" data-open-page="allowancePage">Open section →</button>
+            </header>
+            <details>
+                <summary>Add, rename or delete an account</summary>
+                <p>Each new expense starts in its own account. The numbers beside <strong>Expenses</strong>
+                    and <strong>Accounts</strong> show how many you have. Choose <strong>+ Add account</strong>
+                    to create an empty one. Type directly in the name box to rename it. Changes save automatically.</p>
+                <p><strong>Delete</strong> removes the account and leaves its expenses unassigned.
+                    Your original bills stay in Income &amp; Expenses.</p>
+            </details>
+            <details>
+                <summary>Move, unassign or merge expenses</summary>
+                <ul>
+                    <li><strong>Move one expense.</strong> Drag it from the expense list or its current
+                        account onto the destination account. You can also select the expense, then
+                        <strong>Move here</strong>. An expense can belong to only one account.</li>
+                    <li><strong>Unassign an expense.</strong> Drop it outside the accounts or select
+                        the × beside it. Reassign it before you generate a chart or PDF.</li>
+                    <li><strong>Merge accounts.</strong> Select <strong>Merge</strong> on the account
+                        you want to remove, then <strong>Merge here</strong> on the one you want to keep.
+                        All expenses move together. The destination keeps its name and payment method.
+                        Choose <strong>Cancel</strong> before merging to leave both accounts unchanged.</li>
+                </ul>
+                <p>To split a group back up, add an account and move individual expenses into it.</p>
+            </details>
+            <details>
+                <summary>Choose how to pay, including credit cards</summary>
+                <p>Use the dropdown under the account name. <strong>Pay from account</strong> means
+                    the bills come directly from that account. <strong>Pay with Credit Card</strong>
+                    adds a note to the chart explaining that you charge the bills first and repay
+                    the card from this account. The transfer amount stays the same.</p>
+            </details>
+            <details>
+                <summary>Generate and read the bank flowchart</summary>
+                <p>Select <strong>Generate Bank Allocation Flowchart</strong>. If the button is disabled,
+                    check the message above it. Add income and at least one expense, assign each item
+                    to a person and give every expense an account.</p>
+                <p>Follow each pink income box to the yellow <strong>Main/Operating Account</strong>.
+                    Each arrow shows the total to set aside from that paycheque. The green boxes
+                    list the expenses and their shares. Savings appear separately.</p>
+                <p><strong>Allowance left</strong> is the balance after deductions. A
+                    <strong>Shortfall</strong> means the deductions exceed that paycheque.
+                    The chart is a plan. You make the actual transfers through your bank.</p>
+            </details>
+        </section>
+
+        <section class="budget-section guide-section">
+            <header>
+                <h2>Pay Allocation</h2>
+                <button type="button" data-open-page="payAllocationPage">Open section →</button>
+            </header>
+            <details>
+                <summary>Generate a plan and check each paycheque</summary>
+                <p>Enter an income and at least one expense or savings item, then select
+                    <strong>Generate Pay Allocation Plan</strong>. Each person gets a plan based on
+                    their share. If someone has bills but no income, check their income assignment.</p>
+                <p>Read <strong>Deduction Per Pay</strong> for the amount of each bill or savings contribution.
+                    <strong>Remaining</strong> shows the balance on that paycheque. A negative number
+                    flags a deficit. If your incomes have different frequencies, compare the individual
+                    tables. The combined balance adds one payment from each source.</p>
+                <p>Run the plan again after changing your budget.</p>
+            </details>
+            <details>
+                <summary>Understand the order of deductions and multiple incomes</summary>
+                <p>The plan starts with the income worth the most per year. It applies savings
+                    priorities and essential bills first according to your settings. Within each
+                    priority, larger annual costs come first. When one income runs out, any unpaid
+                    portion moves to the next income. A bill can appear in two tables.</p>
+                <p>Monthly amounts use four weekly or two biweekly payments. For other expense
+                    frequencies, the app divides the yearly cost by the number of pays per year.</p>
+            </details>
+            <details>
+                <summary>Read Extra Paycheque Opportunities</summary>
+                <p>This table appears when weekly or biweekly income covers monthly bills. A typical
+                    year has four extra weekly pays or two extra biweekly pays beyond the monthly plan.</p>
+                <p><strong>Extra Per Pay</strong> counts the amount usually reserved for monthly expenses,
+                    excluding savings. Multiply it by <strong>Extra Pays / Year</strong> to get
+                    <strong>Annual Extra</strong>. Check your pay calendar to identify those months.</p>
+            </details>
+        </section>
+
+        <section class="budget-section guide-section">
+            <header>
+                <h2>Investment Goals</h2>
+                <button type="button" data-open-page="investmentPage">Open section →</button>
+            </header>
+            <details>
+                <summary>Project savings and investment growth</summary>
+                <p>Enter the starting balance, your estimated annual return as a percentage and the
+                    number of whole years. Use 0% for savings without interest. Enter a contribution
+                    per payment and choose its frequency. Leave unused amounts blank.</p>
+                <p>Select <strong>Generate Projection</strong> to see your final balance, contributions,
+                    growth and withdrawals. Expand <strong>Year-by-year breakdown</strong> for each year’s
+                    totals. <strong>Clear</strong> resets only this calculator.</p>
+                <p class="guide-example">To try the example from the PDF, start at $0, contribute $100
+                    weekly, enter 8 for the annual return and choose 20 years. Leave withdrawals blank.</p>
+            </details>
+            <details>
+                <summary>Check how long your withdrawals will last</summary>
+                <p>Enter the amount you want to take out each time and choose how often.
+                    <strong>Semi-Weekly</strong> means twice a week. <strong>Bi-Weekly</strong> means
+                    every two weeks. Contributions and withdrawals can follow different schedules.</p>
+                <p>If funds run out, the projection flags the first affected withdrawal and limits
+                    each payment to the available balance. Later deposits can build the balance back up.
+                    The starting amount shown would cover the planned withdrawals and keep at least
+                    one cent after each one under your assumptions.</p>
+            </details>
+        </section>
+
+        <section class="budget-section guide-section">
+            <header>
+                <h2>Generate Report</h2>
+                <button type="button" data-open-page="reportPage">Open section →</button>
+            </header>
+            <details>
+                <summary>Download a PDF and use the index</summary>
+                <p>Select <strong>Generate PDF Report</strong>. The report uses your current entries
+                    and account settings, even if you haven’t opened either allocation plan yet.
+                    If the button is disabled, follow the message above it to complete your budget.</p>
+                <p>Open the PDF from your browser’s downloads. Select a section in the title page
+                    index to jump to Bank Allocation, Pay Allocation or The Power of Long-Term Investing.
+                    The final page illustrates how $100 a week could grow over 40 years at an assumed
+                    8% annual return. This example is independent of your budget.
+                    Generate a fresh PDF whenever your budget changes.</p>
+            </details>
+        </section>
+    </main>
+
+    <!-- =====================================
+         ADD / EDIT MODAL
+    ====================================== -->
+    <dialog id="addItemModal">
+
+        <h2 id="modalTitle">
+            Add Item
+        </h2>
+
+        <form id="ItemForm" autocomplete="off">
+
+            <label for="description">
+                Description
+            </label>
+
+            <input
+                type="text"
+                id="description"
+                autocomplete="off"
+                maxlength="40"
+                required
+            />
+
+
+            <div class="amount-heading">
+                <label for="amount">Amount</label>
+                <button type="button" id="savingsCalculatorBtn" aria-haspopup="dialog" hidden>
+                    Savings Calculator
+                </button>
+            </div>
+
+            <input
+                type="text"
+                id="amount"
+                autocomplete="off"
+                inputmode="decimal"
+                maxlength="10"
+                placeholder="0.00"
+                required
+            />
+            <small id="appliedSavingsNote" hidden></small>
+
+
+    
+<!-- ==============================
+     PERSON SELECTOR
+============================== -->
+
+<fieldset id="itemPeopleFieldset">
+
+    <legend>
+        Select Person (Required)
+    </legend>
+
+    <div id="itemPeopleOptions">
+        <!-- Checkboxes will be added by JavaScript -->
+    </div>
+
+    <div id="personSelectionError" role="alert" hidden>
+        Please select at least one person.
+    </div>
+
+</fieldset>
+
+
+
+
+<label for="frequency">
+    Frequency
+</label>
+
+
+<select
+    id="frequency"
+    autocomplete="off"
+    required
+>
+
+    <option value="weekly">
+        Weekly
+    </option>
+
+    <option
+        value="biweekly"
+        selected
+    >
+        Bi-Weekly
+    </option>
+
+    <option value="twiceMonth">
+        Twice a Month
+    </option>
+
+    <option value="monthly">
+        Monthly
+    </option>
+
+    <option value="bimonthly">
+        Bi-Monthly
+    </option>
+
+    <option value="quarterly">
+        Quarterly (every 3 months)
+    </option>
+
+    <option value="semiAnnually">
+        Semi Annually
+    </option>
+
+    <option value="annually">
+        Annually
+    </option>
+
+</select>
+
+
+
+<!-- ==============================
+     ESSENTIAL EXPENSE CHECKBOX
+============================== -->
+
+<div
+    id="essentialExpenseContainer"
+    hidden
+>
+    <input
+        type="checkbox"
+        id="essentialExpense"
+        autocomplete="off"
+    />
+
+    <label for="essentialExpense">
+        Essential
+    </label>
+</div>
+
+
+<!-- ==============================
+     SAVINGS PRIORITY DROPDOWN
+============================== -->
+
+<div
+    id="savingsPriorityContainer"
+    hidden
+>
+    <label for="savingsPriority">
+        Savings Priority
+    </label>
+
+    <select
+        id="savingsPriority"
+        autocomplete="off"
+        required
+        disabled
+    >
+        <option value="" selected disabled>
+            Select Savings Priority
+        </option>
+
+        <option value="beforeExpenses">
+            Pay before all expenses
+        </option>
+
+        <option value="afterEssential">
+            Pay after essential expenses
+        </option>
+
+        <option value="afterAllExpenses">
+            Pay after all expenses
+        </option>
+
+    </select>
+</div>
+
+
+
+<div class="modal-buttons">
+
+                <button
+                    type="submit"
+                    id="modalSubmitBtn"
+                >
+                    Add
+                </button>
+
+                <button
+                    type="button"
+                    id="modalDeleteBtn"
+                    hidden
+                >
+                    Delete
+                </button>
+
+                <button
+                    type="button"
+                    id="modalCloseBtn"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </form>
+
+</dialog>
+
+
+<dialog id="savingsCalculator" aria-labelledby="savingsCalculatorTitle">
+    <h2 id="savingsCalculatorTitle">Savings Calculator</h2>
+    <form id="savingsCalculatorForm" autocomplete="off">
+        <label for="savingsGoalAmount">Amount to save</label>
+        <input id="savingsGoalAmount" type="text" inputmode="decimal" autocomplete="off"
+               placeholder="0.00" required autofocus />
+
+        <label for="savingsGoalDate">Date you need the money by</label>
+        <input id="savingsGoalDate" type="date" autocomplete="off" required aria-describedby="savingsEstimate savingsDateNote" />
+
+        <output id="savingsEstimate" for="savingsGoalAmount savingsGoalDate"></output>
+        <p id="savingsDateNote">
+            * Both dates are rounded up to the first of the following month.
+            For example, June 15 becomes July 1.
+        </p>
+
+        <div class="modal-buttons">
+            <button type="submit" id="applySavingsBtn">OK</button>
+            <button type="button" id="cancelSavingsBtn">Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- ==============================
+     ADD / EDIT PERSON MODAL
+============================== -->
+<dialog id="personModal">
+
+    <h2 id="personModalTitle">
+        Add Person
+    </h2>
+
+    <form id="personForm" autocomplete="off">
+
+        <label for="personName">
+            Enter Name
+        </label>
+
+        <input
+            type="text"
+            id="personName"
+            autocomplete="off"
+            maxlength="15"
+            required
+        />
+
+
+        <div class="modal-buttons">
+
+            <button
+                type="submit"
+                id="personSaveBtn"
+            >
+                Add
+            </button>
+
+            <button
+                type="button"
+                id="personDeleteBtn"
+                hidden
+            >
+                Delete
+            </button>
+
+            <button
+                type="button"
+                id="personCloseBtn"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<footer id="analyticsControls" hidden>
+    <button type="button" id="analyticsSettings" aria-controls="analyticsChoice"
+        aria-expanded="false">Analytics settings</button>
+    <section id="analyticsChoice" aria-labelledby="analyticsHeading" hidden>
+        <h2 id="analyticsHeading">Allow Google Analytics?</h2>
+        <p>Help improve this app by sharing which sections you open, active viewing time,
+            calculator use, PDF actions and referral codes. Google uses analytics cookies
+            and collects device information. Your names, entries and budget stay on this device.</p>
+        <p id="analyticsStatus"></p>
+        <button type="button" id="analyticsAccept">Accept</button>
+        <button type="button" id="analyticsDecline">Decline</button>
+    </section>
+</footer>
+
+</body>
+</html>
