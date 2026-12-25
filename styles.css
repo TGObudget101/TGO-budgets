@@ -1,0 +1,3129 @@
+/* =========================================================
+   COLOUR SYSTEM
+========================================================= */
+
+:root {
+    --navy-950: #071a2f;
+    --navy-900: #0b2545;
+    --navy-800: #12385f;
+    --navy-700: #1a4d7a;
+    --navy-600: #286492;
+
+    --blue-100: #e8f1f8;
+    --blue-50: #f3f7fb;
+
+    --green-700: #1f6b57;
+    --green-600: #2b806a;
+    --green-100: #e8f4f0;
+
+    --red-700: #a33b3b;
+    --red-600: #bd4f4f;
+    --red-100: #faeeee;
+
+    --gold-500: #c7a45d;
+
+    --slate-950: #182230;
+    --slate-800: #293747;
+    --slate-700: #405266;
+    --slate-600: #5f7185;
+    --slate-500: #8090a1;
+    --slate-400: #a6b2bd;
+    --slate-300: #cbd4dc;
+    --slate-200: #dde4ea;
+    --slate-100: #edf1f4;
+    --slate-50: #f7f9fb;
+
+    --white: #ffffff;
+
+    --shadow-xs:
+        0 1px 2px rgba(7, 26, 47, 0.05);
+
+    --shadow-sm:
+        0 4px 12px rgba(7, 26, 47, 0.07);
+
+    --shadow-md:
+        0 10px 30px rgba(7, 26, 47, 0.09);
+
+    --shadow-lg:
+        0 24px 70px rgba(7, 26, 47, 0.20);
+}
+
+
+/* =========================================================
+   RESET / BASE
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    padding:
+        36px
+        32px
+        90px;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    color: var(--slate-950);
+
+    background:
+        linear-gradient(
+            180deg,
+            #e9eff4 0%,
+            #f4f7f9 42%,
+            #eef3f6 100%
+        );
+
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   ANALYTICS PREFERENCES
+========================================================= */
+
+#analyticsControls {
+    max-width: 540px;
+    margin: 28px auto 0;
+    color: var(--slate-700);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#analyticsControls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+#analyticsConsent {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--navy-900);
+}
+
+#analyticsNotice {
+    margin: 0;
+}
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+.page-tabs {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin:
+        0
+        auto
+        32px;
+
+    padding: 6px;
+
+    background-color: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+
+    box-shadow:
+        var(--shadow-sm);
+
+    backdrop-filter: blur(12px);
+}
+
+
+.page-tab {
+    min-height: 44px;
+
+    margin: 0;
+    padding: 0 22px;
+
+    border: none;
+    border-radius: 9px;
+
+    background-color: transparent;
+    color: var(--slate-600);
+
+    font-size: 14px;
+    font-weight: 650;
+
+    box-shadow: none;
+}
+
+
+.page-tab:hover {
+    background-color: var(--blue-50);
+    color: var(--navy-800);
+
+    transform: none;
+}
+
+
+.page-tab.active {
+    background-color: var(--navy-900);
+    color: var(--white);
+
+    box-shadow:
+        0 4px 12px rgba(11, 37, 69, 0.18);
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+.app-page {
+    width: 100%;
+}
+
+#incomeExpensesPage,
+#allowancePage,
+#payAllocationPage {
+    width: 100%;
+}
+
+
+/* =========================================================
+   MAIN HEADINGS
+========================================================= */
+
+h1 {
+    max-width: 960px;
+
+    margin:
+        0
+        auto
+        34px;
+
+    color: var(--navy-950);
+
+    font-size:
+        clamp(
+            2rem,
+            4vw,
+            3.1rem
+        );
+
+    font-weight: 750;
+    line-height: 1.12;
+
+    letter-spacing: -1.3px;
+}
+
+
+/* =========================================================
+   GENERAL BUTTONS
+========================================================= */
+
+button {
+    min-height: 46px;
+
+    padding:
+        0
+        22px;
+
+    margin: 6px;
+
+    border:
+        1px solid
+        transparent;
+
+    border-radius: 9px;
+
+    font: inherit;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.12s ease;
+}
+
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+
+button:active {
+    transform: translateY(0);
+}
+
+
+button:focus-visible {
+    outline:
+        3px solid
+        rgba(40, 100, 146, 0.22);
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   ADD INCOME
+========================================================= */
+
+#addIncomeBtn {
+    background-color: var(--green-700);
+    color: var(--white);
+
+    border-color: var(--green-700);
+
+    box-shadow:
+        0 4px 12px
+        rgba(31, 107, 87, 0.18);
+}
+
+
+#addIncomeBtn:hover {
+    background-color: var(--green-600);
+    border-color: var(--green-600);
+
+    box-shadow:
+        0 7px 18px
+        rgba(31, 107, 87, 0.22);
+}
+
+
+/* =========================================================
+   ADD EXPENSE
+========================================================= */
+
+#addExpenseBtn {
+    background-color: var(--navy-900);
+    color: var(--white);
+
+    border-color: var(--navy-900);
+
+    box-shadow:
+        0 4px 12px
+        rgba(11, 37, 69, 0.18);
+}
+
+
+#addExpenseBtn:hover {
+    background-color: var(--navy-800);
+    border-color: var(--navy-800);
+
+    box-shadow:
+        0 7px 18px
+        rgba(11, 37, 69, 0.22);
+}
+/* =========================================================
+    ADD SAVINGS
+========================================================= */
+
+#addSavingsBtn {
+    background-color: var(--navy-600);
+    color: var(--white);
+
+    border-color: var(--navy-600);
+
+    box-shadow:
+        0 4px 12px
+        rgba(40, 100, 146, 0.18);
+}
+
+#addSavingsBtn:hover {
+    background-color: var(--navy-700);
+    border-color: var(--navy-700);
+
+    box-shadow:
+        0 7px 18px
+        rgba(40, 100, 146, 0.22);
+}
+
+/* =========================================================
+   RESET BUDGET
+========================================================= */
+
+#resetBtn {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 100;
+
+    min-height: 44px;
+
+    margin: 0;
+
+    background-color: rgba(255, 255, 255, 0.96);
+    color: var(--red-700);
+
+    border:
+        1px solid
+        #e9caca;
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+#resetBtn:hover {
+    background-color: var(--red-100);
+
+    border-color:
+        #dcaeae;
+
+    box-shadow:
+        0 6px 18px
+        rgba(163, 59, 59, 0.12);
+}
+
+
+/* =========================================================
+   PEOPLE PANEL
+========================================================= */
+
+#peoplePanel {
+    position: fixed;
+
+    top: 20px;
+    left: 20px;
+
+    width: 180px;
+
+    z-index: 100;
+
+    padding: 8px;
+
+    background-color:
+        rgba(255, 255, 255, 0.92);
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    border-radius: 13px;
+
+    box-shadow:
+        var(--shadow-sm);
+
+    backdrop-filter:
+        blur(12px);
+
+    text-align: left;
+}
+
+
+#addPersonBtn {
+    width: 100%;
+
+    min-height: 42px;
+
+    margin: 0;
+
+    background-color:
+        var(--navy-900);
+
+    color: var(--white);
+
+    border-color:
+        var(--navy-900);
+}
+
+
+#addPersonBtn:hover {
+    background-color:
+        var(--navy-800);
+}
+
+
+#peopleList {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-top: 6px;
+}
+
+
+.person-name-button {
+    width: 100%;
+
+    min-height: 40px;
+
+    margin: 0;
+
+    background-color:
+        var(--blue-50);
+
+    color: var(--navy-900);
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    box-shadow: none;
+}
+
+
+.person-name-button:hover {
+    background-color:
+        var(--blue-100);
+
+    border-color:
+        #bfd0df;
+}
+
+
+/* =========================================================
+   BUDGET CARDS
+========================================================= */
+
+.budget-section {
+    width: 100%;
+    max-width: 1000px;
+
+    margin:
+        34px
+        auto
+        0;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    background-color:
+        rgba(255, 255, 255, 0.98);
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    border-radius: 14px;
+
+    box-shadow:
+        var(--shadow-md);
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   CARD HEADERS
+========================================================= */
+
+.budget-section h2 {
+    margin: 0;
+
+    padding:
+        20px
+        26px;
+
+    color: var(--navy-900);
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff 0%,
+            #fafcfd 100%
+        );
+
+    font-size: 19px;
+    font-weight: 720;
+
+    letter-spacing: -0.25px;
+
+    border-bottom:
+        1px solid
+        var(--slate-200);
+}
+
+
+/* Income card */
+
+#incomeExpensesPage
+.budget-section:first-of-type {
+    border-top:
+        4px solid
+        var(--green-700);
+}
+
+
+#incomeExpensesPage
+.budget-section:first-of-type h2 {
+    color: var(--green-700);
+}
+
+
+/* Expense card */
+
+#incomeExpensesPage
+.budget-section:nth-of-type(2) {
+    border-top:
+        4px solid
+        var(--navy-900);
+}
+
+
+#incomeExpensesPage
+.budget-section:nth-of-type(2) h2 {
+    color: var(--navy-900);
+}
+
+
+/* =========================================================
+   TABLES
+========================================================= */
+
+table {
+    width: 100%;
+
+    border-collapse:
+        collapse;
+
+    border-spacing: 0;
+
+    background-color:
+        var(--white);
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+thead {
+    background-color:
+        #f4f7fa;
+}
+
+
+th {
+    padding:
+        12px
+        26px;
+
+    color:
+        var(--slate-600);
+
+    font-size: 11px;
+    font-weight: 750;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.8px;
+
+    border-bottom:
+        1px solid
+        var(--slate-200);
+}
+
+
+/* =========================================================
+   TABLE CELLS
+========================================================= */
+
+td {
+    padding:
+        16px
+        26px;
+
+    color:
+        var(--slate-800);
+
+    font-size: 14px;
+    font-weight: 450;
+
+    border-bottom:
+        1px solid
+        var(--slate-100);
+}
+
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   CLICKABLE TABLE ROWS
+========================================================= */
+
+tbody tr {
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+tbody tr:hover {
+    background-color:
+        #f7fafc;
+
+    box-shadow:
+        inset
+        3px
+        0
+        0
+        var(--navy-700);
+}
+
+
+/* =========================================================
+   INCOME AND EXPENSE TABLE COLUMN WIDTHS
+========================================================= */
+
+/* Keep column widths consistent */
+#incomeExpensesPage .budget-section table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* DESCRIPTION - 23% */
+#incomeExpensesPage th:nth-child(1),
+#incomeExpensesPage td:nth-child(1) {
+    width: 23%;
+    text-align: left;
+}
+
+/* OWNER - 22% */
+#incomeExpensesPage th:nth-child(2),
+#incomeExpensesPage td:nth-child(2) {
+    width: 22%;
+    text-align: left;
+}
+
+/* FREQUENCY - 20% */
+#incomeExpensesPage th:nth-child(3),
+#incomeExpensesPage td:nth-child(3) {
+    width: 20%;
+    text-align: left;
+}
+
+/* SPLIT - 20% */
+#incomeExpensesPage th:nth-child(4),
+#incomeExpensesPage td:nth-child(4) {
+    width: 20%;
+    text-align: left;
+}
+
+/* Keep dollar splits on one line */
+#incomeExpensesPage td:nth-child(4) {
+    white-space: nowrap;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+
+    padding-left: 16px;
+    padding-right: 8px;
+}
+
+/* AMOUNT - 15% */
+#incomeExpensesPage th:nth-child(5),
+#incomeExpensesPage td:nth-child(5) {
+    width: 15%;
+    text-align: right;
+
+    padding-left: 8px;
+    padding-right: 24px;
+}
+
+/* Bold total dollar amount */
+#incomeExpensesPage td:nth-child(5) {
+    color: var(--navy-950);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+/* Allow horizontal scrolling on smaller screens */
+@media (max-width: 800px) {
+
+    #incomeExpensesPage .budget-section {
+        overflow-x: auto;
+    }
+
+    #incomeExpensesPage .budget-section table {
+        min-width: 850px;
+    }
+}
+
+
+
+
+/* =========================================================
+   PAY ALLOCATION PAGE
+========================================================= */
+
+.report-card {
+    max-width: 650px;
+    border-top: 4px solid var(--navy-700);
+    color: var(--slate-700);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.report-card > p {
+    margin: 20px 24px;
+}
+
+.budget-reminder {
+    margin: 18px auto 0;
+    padding: 14px 18px;
+    background: #fff8e6;
+    border-left: 4px solid var(--gold-500);
+    border-radius: 0 8px 8px 0;
+    color: var(--slate-700);
+    font-size: 15px;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.budget-reminder strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--navy-900);
+}
+
+.report-card .budget-reminder {
+    margin: 0 24px 24px;
+}
+
+.report-card ol {
+    margin: 0 24px 24px;
+    padding-left: 22px;
+}
+
+.report-card li {
+    margin: 14px 0;
+    padding-left: 6px;
+}
+
+.report-card li::marker {
+    color: var(--green-700);
+    font-weight: 700;
+}
+
+.report-card strong {
+    display: block;
+    color: var(--navy-900);
+}
+
+#reportStatus {
+    overflow-wrap: anywhere;
+    margin: 0 0 10px;
+}
+
+#reportStatus:empty {
+    display: none;
+}
+
+#reportStatus.error {
+    color: var(--red-700);
+}
+
+#generateInvestmentBtn,
+#generateReportBtn,
+#generateAllowanceBtn,
+#generatePayAllocationBtn {
+    margin-bottom: 8px;
+
+    background-color:
+        var(--navy-900);
+
+    color:
+        var(--white);
+
+    border-color:
+        var(--navy-900);
+
+    box-shadow:
+        0 4px 12px
+        rgba(11, 37, 69, 0.18);
+}
+
+
+#generateInvestmentBtn:hover,
+#generateReportBtn:enabled:hover,
+#generateAllowanceBtn:enabled:hover,
+#generatePayAllocationBtn:hover {
+    background-color:
+        var(--navy-800);
+}
+
+
+#payAllocationResults {
+    width: 100%;
+
+    margin-top: 18px;
+}
+
+
+.allocation-section {
+    border-top:
+        4px solid
+        var(--navy-700);
+}
+
+
+.allocation-section th:first-child,
+.allocation-section td:first-child {
+    width: 65%;
+
+    text-align: left;
+}
+
+
+.allocation-section th:nth-child(2),
+.allocation-section td:nth-child(2) {
+    width: 35%;
+
+    text-align: right;
+}
+
+
+.allocation-section td:nth-child(2) {
+    color:
+        var(--navy-950);
+
+    font-weight: 700;
+
+    font-variant-numeric:
+        tabular-nums;
+}
+
+
+
+/* =========================================================
+   EXTRA PAYCHEQUE SUMMARY
+========================================================= */
+
+.extra-paycheque-section {
+    border-top: 4px solid var(--navy-600);
+}
+
+.extra-paycheque-section h2 {
+    color: var(--navy-700);
+}
+
+/* Four-column table */
+
+.extra-paycheque-section table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.extra-paycheque-section th,
+.extra-paycheque-section td {
+    padding: 15px 18px;
+    vertical-align: middle;
+}
+
+/* Income source */
+
+.extra-paycheque-section th:first-child,
+.extra-paycheque-section td:first-child {
+    width: 37%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Three numerical columns */
+
+.extra-paycheque-section th:not(:first-child),
+.extra-paycheque-section td:not(:first-child) {
+    width: 21%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Highlight annual extra money */
+
+.extra-paycheque-section td:last-child {
+    color: var(--green-700);
+    font-weight: 750;
+}
+
+/* These rows are informational, not clickable */
+
+.extra-paycheque-section tbody tr {
+    cursor: default;
+}
+
+.extra-paycheque-section tbody tr:hover {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* =========================================================
+   EXTRA PAYCHEQUE SUMMARY - MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .extra-paycheque-section table,
+    .extra-paycheque-section tbody,
+    .extra-paycheque-section tr {
+        display: block;
+        width: 100%;
+    }
+
+    /* Keep column headings available to
+       screen readers without displaying them */
+
+    .extra-paycheque-section thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Each income becomes its own group */
+
+    .extra-paycheque-section tbody tr {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--slate-200);
+    }
+
+    .extra-paycheque-section tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .extra-paycheque-section td,
+    .extra-paycheque-section td:first-child,
+    .extra-paycheque-section td:not(:first-child) {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+
+        width: 100%;
+        gap: 12px;
+        padding: 9px 0;
+
+        border: none;
+        text-align: right;
+
+        font-size: 13px;
+    }
+
+    /* Labels for each value */
+
+    .extra-paycheque-section td::before {
+        font-weight: 650;
+        color: var(--slate-600);
+        text-align: left;
+        flex-shrink: 0;
+    }
+
+    .extra-paycheque-section td:nth-child(1)::before {
+        content: "Income Source";
+    }
+
+    .extra-paycheque-section td:nth-child(2)::before {
+        content: "Extra Pays / Year";
+    }
+
+    .extra-paycheque-section td:nth-child(3)::before {
+        content: "Extra Per Pay";
+    }
+
+    .extra-paycheque-section td:nth-child(4)::before {
+        content: "Annual Extra";
+    }
+
+}
+
+
+/* =========================================================
+   POSITIVE / NEGATIVE VALUES
+========================================================= */
+
+
+.positive-remaining {
+    color:
+        var(--green-700) !important;
+
+    font-weight:
+        750 !important;
+}
+
+
+.negative-remaining {
+    color:
+        var(--red-700) !important;
+
+    font-weight:
+        750 !important;
+}
+
+
+/* =========================================================
+   PAY ALLOCATION SUMMARY
+========================================================= */
+
+.allocation-summary {
+    width: 100%;
+    max-width: 1000px;
+
+    margin:
+        28px
+        auto
+        0;
+
+    padding:
+        22px
+        26px;
+
+    border-radius: 14px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    text-align: center;
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+.positive-summary {
+    background-color:
+        var(--green-100);
+
+    color:
+        var(--green-700);
+
+    border:
+        1px solid
+        #c8e2d9;
+}
+
+
+.negative-summary {
+    background-color:
+        var(--red-100);
+
+    color:
+        var(--red-700);
+
+    border:
+        1px solid
+        #eccccc;
+}
+
+
+/* =========================================================
+   DIALOG / MODAL
+========================================================= */
+
+dialog {
+    width:
+        min(
+            92%,
+            500px
+        );
+
+    padding: 0;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    border-radius:
+        15px;
+
+    background-color:
+        var(--white);
+
+    color:
+        var(--slate-950);
+
+    box-shadow:
+        var(--shadow-lg);
+
+    text-align: left;
+}
+
+
+#addItemModal, #savingsCalculator {
+    overflow-y: auto;
+}
+
+dialog[open] {
+    animation:
+        modalOpen
+        0.17s
+        ease-out;
+}
+
+
+@keyframes modalOpen {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(8px)
+            scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+dialog::backdrop {
+    background-color:
+        rgba(4, 18, 33, 0.62);
+
+    backdrop-filter:
+        blur(5px);
+}
+
+
+/* =========================================================
+   MODAL TITLES
+========================================================= */
+
+#savingsCalculatorTitle,
+#modalTitle,
+#personModalTitle {
+    margin: 0;
+
+    padding:
+        24px
+        28px
+        20px;
+
+    color:
+        var(--navy-950);
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #fbfcfd
+        );
+
+    font-size: 23px;
+    font-weight: 730;
+
+    letter-spacing:
+        -0.4px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid
+        var(--slate-200);
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+#savingsCalculatorForm,
+#ItemForm,
+#personForm {
+    display: flex;
+
+    flex-direction: column;
+
+    padding:
+        24px
+        28px
+        28px;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+label {
+    margin:
+        0
+        0
+        7px;
+
+    color:
+        var(--slate-700);
+
+    font-size:
+        13px;
+
+    font-weight:
+        650;
+}
+
+
+label:not(:first-child) {
+    margin-top: 18px;
+}
+
+.amount-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin: 18px 0 7px;
+}
+
+.amount-heading label {
+    margin: 0;
+}
+
+#savingsCalculatorBtn {
+    margin: 0;
+    min-height: 34px;
+    padding: 0 12px;
+    color: var(--navy-800);
+    background: var(--blue-100);
+    font-size: 13px;
+}
+
+#savingsCalculatorBtn:hover {
+    border-color: var(--navy-600);
+}
+
+#savingsDateNote, #savingsEstimate, #appliedSavingsNote {
+    color: var(--slate-700);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#savingsDateNote {
+    margin: 8px 0 0;
+}
+
+#savingsEstimate, #appliedSavingsNote {
+    white-space: pre-line;
+    margin-top: 12px;
+}
+
+#savingsEstimate {
+    background: var(--blue-50);
+    color: var(--navy-800);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-weight: 600;
+}
+
+#savingsEstimate.date-error {
+    background: var(--red-100);
+    color: var(--red-700);
+}
+
+
+/* =========================================================
+   INPUTS / SELECTS
+========================================================= */
+
+input,
+select {
+    width: 100%;
+
+    height: 46px;
+
+    padding:
+        0
+        13px;
+
+    border:
+        1px solid
+        var(--slate-300);
+
+    border-radius: 8px;
+
+    background-color:
+        #fbfcfd;
+
+    color:
+        var(--slate-950);
+
+    font-family:
+        inherit;
+
+    font-size:
+        15px;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+
+input:hover,
+select:hover {
+    border-color:
+        #aebbc7;
+}
+
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color:
+        var(--navy-600);
+
+    background-color:
+        var(--white);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(40, 100, 146, 0.12);
+}
+
+
+input::placeholder {
+    color:
+        var(--slate-500);
+}
+
+
+input:valid,
+select:valid {
+    border-color:
+        var(--slate-300);
+}
+
+
+input:invalid:focus,
+select:invalid:focus {
+    border-color:
+        var(--red-600);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(189, 79, 79, 0.10);
+}
+
+
+
+/* =========================================================
+   PERSON SELECTOR
+========================================================= */
+
+
+#itemPeopleFieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+
+    min-width: 0;
+    margin: 18px 0 0;
+    padding: 12px 14px;
+
+    background-color: var(--blue-50);
+
+    border: 1px solid var(--slate-200);
+    border-radius: 8px;
+}
+
+/* Validation message on the right */
+#personSelectionError {
+    width: 170px;
+    max-width: 100%;
+
+    padding: 9px 10px;
+
+    background-color: #fff4f4;
+    color: var(--red-700);
+
+    border: 1px solid #e8c7c7;
+    border-radius: 6px;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Keep message hidden until needed */
+#personSelectionError[hidden] {
+    display: none;
+}
+
+/* Smaller screens */
+@media (max-width: 480px) {
+    #personSelectionError {
+        width: 130px;
+        font-size: 11px;
+    }
+}
+
+
+#itemPeopleFieldset legend {
+    padding: 0 6px;
+
+    color: var(--slate-700);
+
+    font-size: 13px;
+    font-weight: 650;
+}
+
+
+#itemPeopleOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Each person's name and allocation boxes */
+#itemPeopleOptions .item-person-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Leave room for the person's name */
+#itemPeopleOptions .item-person-row > .item-person-option {
+    flex: 1 1 90px;
+    min-width: 80px;
+}
+
+/* Place dollar and percentage boxes side by side */
+#itemPeopleOptions .person-allocation-fields {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 1 230px;
+    min-width: 0;
+}
+
+/* Hide boxes unless both people are selected */
+#itemPeopleOptions .person-allocation-fields[hidden] {
+    display: none;
+}
+
+/* Dollar and percentage input containers */
+#itemPeopleOptions .person-share-field {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 4px;
+
+    min-width: 0;
+    height: 38px;
+
+    margin: 0;
+    padding: 0 8px;
+
+    background-color: white;
+
+    border: 1px solid var(--slate-300);
+    border-radius: 7px;
+}
+
+/* Dollar and percentage symbols */
+#itemPeopleOptions .person-share-field span {
+    flex-shrink: 0;
+
+    color: var(--slate-600);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Number input boxes */
+#itemPeopleOptions .person-share-field input {
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--navy-900);
+
+    font-size: 13px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Highlight the active field */
+#itemPeopleOptions .person-share-field:focus-within {
+    border-color: var(--navy-600);
+    box-shadow: 0 0 0 2px rgba(40, 100, 146, 0.12);
+}
+
+
+#itemPeopleOptions .item-person-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--navy-900);
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+#itemPeopleOptions input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+    padding: 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--navy-800);
+
+    cursor: pointer;
+}
+
+#itemPeopleOptions input[type="checkbox"]:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ESSENTIAL EXPENSE CHECKBOX
+========================================================= */
+
+
+#essentialExpenseContainer {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding:
+        12px
+        14px;
+
+    background-color:
+        var(--blue-50);
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    border-radius: 8px;
+}
+
+
+#essentialExpenseContainer[hidden] {
+    display: none;
+}
+
+
+#essentialExpense {
+    width: 18px;
+    height: 18px;
+
+    margin: 0;
+
+    accent-color:
+        var(--navy-800);
+
+    cursor: pointer;
+}
+
+
+#essentialExpenseContainer label {
+    margin: 0;
+
+    color:
+        var(--navy-900);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   MODAL BUTTON AREA
+========================================================= */
+
+.modal-buttons {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(100px, 1fr)
+        );
+
+    gap: 10px;
+
+    margin-top: 26px;
+}
+
+
+.modal-buttons button {
+    width: 100%;
+
+    min-width: 0;
+
+    height: 46px;
+
+    margin: 0;
+
+    padding:
+        0
+        14px;
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   ADD / UPDATE BUTTONS
+========================================================= */
+
+#applySavingsBtn,
+#modalSubmitBtn,
+#personSaveBtn {
+    background-color:
+        var(--navy-900);
+
+    color:
+        var(--white);
+
+    border-color:
+        var(--navy-900);
+
+    box-shadow:
+        0 4px 10px
+        rgba(11, 37, 69, 0.16);
+}
+
+
+#applySavingsBtn:hover,
+#modalSubmitBtn:hover,
+#personSaveBtn:hover {
+    background-color:
+        var(--navy-800);
+
+    border-color:
+        var(--navy-800);
+}
+
+
+/* =========================================================
+   DELETE BUTTONS
+========================================================= */
+
+#modalDeleteBtn,
+#personDeleteBtn {
+    background-color:
+        var(--red-100);
+
+    color:
+        var(--red-700);
+
+    border:
+        1px solid
+        #e8c7c7;
+
+    box-shadow: none;
+}
+
+
+#modalDeleteBtn:hover,
+#personDeleteBtn:hover {
+    background-color:
+        #f5dddd;
+
+    border-color:
+        #dcadad;
+}
+
+
+#modalDeleteBtn[hidden],
+#personDeleteBtn[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   CLOSE BUTTONS
+========================================================= */
+
+#cancelSavingsBtn,
+#modalCloseBtn,
+#personCloseBtn {
+    background-color:
+        var(--slate-100);
+
+    color:
+        var(--slate-700);
+
+    border:
+        1px solid
+        var(--slate-200);
+
+    box-shadow: none;
+}
+
+
+#cancelSavingsBtn:hover,
+#modalCloseBtn:hover,
+#personCloseBtn:hover {
+    background-color:
+        #e3e9ee;
+
+    color:
+        var(--navy-900);
+}
+
+
+/* =========================================================
+   ALLOWANCE PAGE
+========================================================= */
+
+#allowancePage {
+    max-width: 960px;
+    margin: auto;
+}
+
+#allowancePage h1 {
+    margin-bottom: 12px;
+}
+
+#allowancePage p {
+    color: var(--slate-700);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.allowance-setup {
+    border-top: 4px solid var(--navy-700);
+}
+
+.allowance-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px 10px;
+}
+
+.allowance-setup .allowance-header h2 {
+    background: none;
+    padding: 0;
+    border: 0;
+    margin-right: auto;
+}
+
+#addAccountBtn {
+    background: var(--navy-900);
+    color: white;
+    margin: 0;
+    padding: 0 15px;
+    min-height: 40px;
+}
+
+#allowanceHelp {
+    padding: 0 24px 20px;
+}
+
+.allowance-board {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 24px;
+    padding: 20px 24px 28px;
+    border-block: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    overflow-wrap: anywhere;
+}
+
+.allowance-board h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--navy-900);
+}
+
+.allowance-board h3 span {
+    padding: 3px 9px;
+    font-size: 13px;
+    border-radius: 20px;
+    background: var(--blue-100);
+}
+
+#expenseAssignments, #accountCards {
+    display: grid;
+    gap: 14px;
+}
+
+.allowance-board button {
+    margin: 0;
+    transform: none;
+}
+
+.expense-tile, .account-card {
+    position: relative;
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--slate-300);
+    border-radius: 10px;
+    box-shadow: var(--shadow-xs);
+}
+
+.expense-tile {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    text-align: left;
+    padding: 16px 14px 16px 34px;
+    gap: 10px;
+    color: var(--navy-950);
+    cursor: grab;
+    font-size: 15px;
+}
+
+.expense-tile::before, .account-member::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 10px);
+    left: 11px;
+    width: 12px;
+    height: 20px;
+    background: radial-gradient(circle, var(--slate-500) 1.5px, transparent 2px) 0 0 / 6px 7px;
+}
+
+.expense-tile:hover, .expense-tile[aria-pressed="true"], .account-card.merge-source {
+    border-color: var(--navy-600);
+    background-color: var(--blue-100);
+}
+
+.expense-amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.expense-tile small {
+    display: block;
+    margin-top: 4px;
+    color: var(--slate-700);
+    font-weight: 400;
+}
+
+.expense-destination {
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--green-700);
+    background: var(--green-100);
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 6px;
+}
+
+.expense-destination::before {
+    content: "→ ";
+}
+
+.unassigned .expense-destination {
+    color: var(--red-700);
+    background: var(--red-100);
+}
+
+.account-card {
+    padding: 10px;
+}
+
+.account-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.account-tools input {
+    min-width: 0;
+    height: 38px;
+    padding: 0 8px;
+    font-weight: 700;
+    color: var(--navy-900);
+}
+
+.account-tools button {
+    flex: none;
+    white-space: nowrap;
+    min-height: 36px;
+    padding: 0 7px;
+    color: var(--navy-700);
+    font-size: 13px;
+    background: var(--blue-50);
+}
+
+.account-tools .delete-account {
+    color: var(--red-700);
+    background: var(--red-100);
+}
+
+.account-tools button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.account-payment-method {
+    height: 38px;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    font-size: 14px;
+    color: var(--navy-900);
+}
+
+.account-target {
+    width: 100%;
+    display: grid;
+    align-content: center;
+    padding: 10px;
+    background: var(--green-100);
+    color: var(--green-700);
+    border: 1px dashed transparent;
+    border-radius: 9px;
+    text-align: center;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.account-contents {
+    display: grid;
+    gap: 7px;
+}
+
+.account-target.can-receive {
+    border-color: var(--green-600);
+    cursor: pointer;
+}
+
+.account-target.can-receive:hover, .account-card.drag-over .account-target {
+    background-color: #c9eadf;
+    border-style: solid;
+}
+
+.account-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.account-member, .unassign-expense {
+    min-height: 30px;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    background: transparent;
+}
+
+.account-member {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 3px 8px;
+    padding-left: 20px;
+    cursor: grab;
+}
+
+.account-member::before {
+    left: 0;
+}
+
+.unassign-expense {
+    width: 30px;
+    font-size: 19px;
+}
+
+.unassign-expense:hover {
+    background: var(--red-100);
+    color: var(--red-700);
+}
+
+.account-member span {
+    font-weight: 500;
+}
+
+.move-hint {
+    min-height: 24px;
+    position: absolute;
+    bottom: -10px;
+    right: 16px;
+    font-size: 12px;
+    padding: 3px 10px;
+    background-color: var(--green-700);
+    color: white;
+    border-radius: 12px;
+}
+
+.allowance-actions {
+    text-align: center;
+    background: var(--blue-50);
+    padding: 14px;
+    border-top: 1px solid var(--slate-200);
+}
+
+#allowancePage #allowanceNotice {
+    overflow-wrap: anywhere;
+    color: var(--red-700);
+    margin-bottom: 6px;
+}
+
+#generateReportBtn:disabled,
+#generateAllowanceBtn:disabled {
+    opacity: .55;
+    cursor: default;
+    transform: none;
+}
+
+#allowanceResults {
+    scroll-margin-top: 24px;
+    margin-top: 36px;
+    overflow-wrap: anywhere;
+    outline: none;
+}
+
+#allowanceResults h2 {
+    margin: 32px 0 6px;
+    color: var(--navy-900);
+}
+
+.allowance-flow {
+    --line: var(--navy-800);
+    --connector: 32px;
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    align-items: center;
+    gap: var(--connector);
+    margin: 18px auto;
+    padding: 28px;
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--shadow-md);
+    color: var(--navy-950);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Equal space above and below the diamond keeps its tip on the branch line. */
+.flow-source {
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    gap: 34px;
+    position: relative;
+}
+
+.flow-source:only-child {
+    grid-column: 1 / -1;
+    width: min(100%, 300px);
+    margin: auto;
+}
+
+.flow-source:not(:only-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 100%;
+    height: 2px;
+    width: var(--connector);
+    background: var(--line);
+}
+
+.flow-income, .flow-balance, .flow-account {
+    position: relative;
+    border: 2px solid var(--green-700);
+    border-radius: 12px;
+    background: var(--green-100);
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 650;
+    margin: 0;
+}
+
+.flow-income {
+    align-self: end;
+}
+
+.flow-income, .flow-balance.shortfall {
+    border-color: #a44859;
+    background: #ffe2e6;
+}
+
+.flow-income strong, .flow-balance strong, .flow-operating strong {
+    display: block;
+    font-size: 1.2em;
+    margin-top: 3px;
+}
+
+.flow-income small {
+    display: block;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.flow-operating {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    min-height: 162px;
+    padding: 0 20%;
+    background: #976c10;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.flow-operating::before {
+    content: "";
+    position: absolute;
+    inset: 2px 4px;
+    clip-path: inherit;
+    background: #fff3b9;
+    z-index: -1;
+}
+
+.flow-income::after, .flow-balance::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 34px;
+    background: var(--line);
+    clip-path: polygon(6px 0, 8px 0, 8px 24px, 100% 24px, 50% 100%, 0 24px, 6px 24px);
+}
+
+.flow-income::after {
+    top: calc(100% + 2px);
+}
+
+.flow-balance {
+    align-self: start;
+}
+
+.flow-balance::before {
+    top: -36px;
+}
+
+.flow-step {
+    display: grid;
+    grid-template-columns: minmax(120px, 33%) 1fr;
+    align-items: center;
+    position: relative;
+    padding-block: 10px;
+}
+
+/* Stop the common line at the centre of the first and last arrows. */
+.flow-step::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--line);
+}
+
+.flow-step:first-child::before {
+    top: 50%;
+}
+
+.flow-step:last-child::before {
+    bottom: 50%;
+}
+
+.flow-arrow {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+}
+
+.flow-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    border-left: 10px solid var(--line);
+    border-block: 7px solid transparent;
+}
+
+.flow-arrow strong {
+    color: var(--navy-900);
+    background-color: var(--blue-50);
+    border: 1px solid var(--slate-300);
+    border-radius: 6px;
+    margin-inline: 12px;
+    padding: 5px 6px;
+    font-size: 14px;
+}
+
+.flow-account {
+    text-align: left;
+}
+
+.flow-account h4 {
+    margin: 0 0 6px;
+    color: var(--green-700);
+    font-size: 17px;
+}
+
+.flow-account div {
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 450;
+}
+
+.credit-card-note {
+    display: block;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #b6d6cc;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--slate-800);
+}
+
+@media (max-width: 720px) {
+    .allowance-board {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+    }
+
+    .allowance-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    #allowanceHelp {
+        padding: 0 16px 16px;
+    }
+
+    .allowance-flow {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0;
+        padding: 18px 12px;
+    }
+
+    .flow-source {
+        display: contents;
+    }
+
+    .flow-income, .flow-operating, .flow-balance {
+        width: min(100%, 290px);
+    }
+
+    .flow-operating {
+        margin-top: 34px;
+    }
+
+    .flow-source:not(:only-child)::after {
+        display: none;
+    }
+
+    .flow-branches {
+        width: 100%;
+        position: relative;
+        padding-top: 12px;
+        margin-top: 20px;
+    }
+
+    .flow-branches::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        width: 50%;
+        height: 20px;
+        border-right: 2px solid var(--line);
+        border-bottom: 2px solid var(--line);
+    }
+
+    .flow-step:first-child::before {
+        top: -12px;
+    }
+
+    .flow-step {
+        grid-template-columns: minmax(104px, 31%) 1fr;
+    }
+
+    .flow-arrow strong {
+        font-size: 12px;
+        padding: 4px;
+    }
+
+    .flow-account {
+        padding: 10px;
+    }
+
+    .flow-balance {
+        order: 1;
+        margin-top: 14px;
+    }
+
+    .flow-balance::before {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .account-tools {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .account-tools input {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* =========================================================
+   INVESTMENT GOALS
+========================================================= */
+
+#investmentPage {
+    max-width: 860px;
+    margin: auto;
+    color: var(--slate-700);
+    line-height: 1.5;
+}
+
+#investmentPage h1 {
+    margin-bottom: 12px;
+}
+
+.retirement-example {
+    margin-top: 22px;
+    padding: 16px 20px;
+    background: var(--green-100);
+    border-left: 4px solid var(--green-700);
+    border-radius: 0 10px 10px 0;
+    text-align: left;
+    font-size: 15px;
+}
+
+.retirement-example h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--green-700);
+}
+
+.retirement-example p {
+    margin: 8px 0;
+}
+
+.retirement-example strong {
+    color: var(--navy-900);
+}
+
+.retirement-example small {
+    display: block;
+    font-size: 13px;
+}
+
+#investmentForm {
+    border-top: 4px solid var(--navy-700);
+}
+
+.investment-fields {
+    padding: 20px 26px;
+}
+
+.investment-basics, .investment-schedule {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.investment-schedule {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 18px;
+}
+
+.investment-fields label {
+    margin: 0;
+}
+
+.investment-fields :is(input, select) {
+    margin-top: 6px;
+    display: block;
+}
+
+.investment-fields p, .investment-note {
+    margin: 18px 0 0;
+    font-size: 14px;
+}
+
+#clearInvestmentBtn {
+    background: white;
+    color: var(--navy-900);
+    border-color: var(--slate-300);
+}
+
+#investmentError {
+    color: var(--red-700);
+    margin: 0 0 6px;
+}
+
+#investmentResults {
+    border-top: 4px solid var(--green-700);
+    font-variant-numeric: tabular-nums;
+    scroll-margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+#investmentHeading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    outline: none;
+}
+
+#investmentHeading strong {
+    font-size: 1.45em;
+    color: var(--green-700);
+}
+
+#withdrawalStatus {
+    margin: 20px 24px 0;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: var(--green-100);
+    color: var(--green-700);
+    font-size: 15px;
+}
+
+#withdrawalStatus.depleted {
+    background: var(--red-100);
+    color: var(--red-700);
+}
+
+#withdrawalStatus strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+#withdrawalStatus p {
+    margin: 6px 0 0;
+}
+
+#investmentTotals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px;
+    font-size: 13px;
+}
+
+#investmentTotals dd {
+    margin: 4px 0 0;
+    color: var(--navy-900);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#investmentChart {
+    margin: 0 24px;
+    padding: 18px 0 38px;
+    border-top: 1px solid var(--slate-200);
+}
+
+#investmentChart figcaption, #investmentDetails summary {
+    font-weight: 650;
+    color: var(--navy-900);
+}
+
+#investmentPlot {
+    position: relative;
+    height: 210px;
+    margin: 20px 14px 0 70px;
+    font-size: 12px;
+    background: linear-gradient(var(--slate-200) 1px, transparent 1px) 0 0 / 100% 25%;
+    border-bottom: 1px solid var(--slate-300);
+}
+
+#investmentPlot svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#investmentPlot polygon {
+    fill: var(--green-100);
+    opacity: .75;
+}
+
+#investmentPlot polyline {
+    fill: none;
+    stroke: var(--green-700);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+
+.depletion-marker {
+    position: absolute;
+    inset-block: 0;
+    border-left: 1px dashed var(--red-600);
+}
+
+.depletion-marker::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: -6px;
+    width: 9px;
+    height: 9px;
+    background: var(--red-700);
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.balance-mark, .year-mark {
+    position: absolute;
+    white-space: nowrap;
+}
+
+.balance-mark {
+    right: calc(100% + 10px);
+    transform: translateY(50%);
+}
+
+.year-mark {
+    top: calc(100% + 6px);
+    transform: translateX(-50%);
+}
+
+#investmentDetails {
+    border-top: 1px solid var(--slate-200);
+}
+
+#investmentDetails summary {
+    cursor: pointer;
+    padding: 16px 24px;
+}
+
+.investment-table {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.investment-table :is(td, th) {
+    text-align: right;
+    white-space: nowrap;
+    padding: 12px 16px;
+}
+
+.investment-table thead {
+    position: sticky;
+    top: 0;
+}
+
+.investment-table tr {
+    cursor: default;
+}
+
+.investment-note {
+    margin: 0;
+    background: var(--blue-50);
+    padding: 16px 24px;
+}
+
+@media (max-width: 640px) {
+    .investment-basics, #investmentTotals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .investment-basics label:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .investment-schedule {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .investment-fields, .investment-note {
+        padding: 16px;
+    }
+
+    #investmentTotals, #investmentChart, #withdrawalStatus {
+        margin-inline: 16px;
+    }
+}
+
+/* =========================================================
+   HOW TO USE
+========================================================= */
+
+#howToUsePage {
+    max-width: 860px;
+    margin: auto;
+    color: var(--slate-700);
+    font-size: 15px;
+    line-height: 1.6;
+    counter-reset: guide;
+}
+
+#howToUsePage h1 {
+    margin-bottom: 12px;
+}
+
+.guide-intro {
+    max-width: 620px;
+    margin: auto;
+    font-size: 16px;
+}
+
+.guide-tools, .guide-section header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.guide-tools {
+    margin: 24px 0 0;
+}
+
+#guideSearch {
+    min-width: 0;
+    background: white;
+}
+
+#toggleGuide, .guide-section button {
+    margin: 0;
+    padding: 0 14px;
+    white-space: nowrap;
+    color: white;
+    background: var(--navy-900);
+}
+
+#toggleGuide:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+#guideStatus:empty {
+    display: none;
+}
+
+.guide-section {
+    margin-top: 22px;
+    counter-increment: guide;
+}
+
+.guide-section header {
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    background: var(--blue-50);
+}
+
+#howToUsePage .guide-section h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+.guide-section h2::before {
+    content: counter(guide, decimal-leading-zero);
+    background: var(--navy-900);
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 6px 9px;
+}
+
+.guide-section button {
+    min-height: 36px;
+    padding: 0 10px;
+    background: transparent;
+    color: var(--navy-700);
+}
+
+.guide-section button:hover {
+    background: var(--blue-100);
+}
+
+.guide-section details {
+    border-top: 1px solid var(--slate-200);
+    padding: 0 24px;
+}
+
+.guide-section summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    cursor: pointer;
+    font-weight: 650;
+    color: var(--navy-900);
+}
+
+.guide-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.guide-section summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--navy-600);
+    line-height: 1;
+}
+
+.guide-section details[open] summary::after {
+    content: "−";
+}
+
+.guide-section summary:hover, .guide-section details[open] summary {
+    color: var(--green-700);
+}
+
+.guide-section :is(p, ul, ol) {
+    margin: 0 0 16px;
+}
+
+.guide-section :is(ul, ol) {
+    padding-left: 22px;
+}
+
+.guide-section li + li {
+    margin-top: 8px;
+}
+
+.guide-section strong {
+    color: var(--navy-900);
+}
+
+.guide-example {
+    border-left: 3px solid var(--green-600);
+    background: var(--green-100);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 560px) {
+    .guide-tools {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    #toggleGuide {
+        min-height: 38px;
+    }
+
+    .guide-section header {
+        padding: 14px;
+        gap: 6px;
+    }
+
+    .guide-section details {
+        padding: 0 16px;
+    }
+}
+
+/* =========================================================
+   MOBILE / TABLET
+========================================================= */
+
+@media (min-width: 801px) and (max-width: 1400px) {
+    .page-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: calc(100% - 350px);
+    }
+
+    .page-tab {
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    body {
+        padding:
+            24px
+            14px
+            60px;
+    }
+
+
+    /* -------------------------
+       Navigation
+    -------------------------- */
+
+    .page-tabs {
+        width: 100%;
+
+        max-width: 520px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        margin-bottom: 26px;
+    }
+
+
+    .page-tab {
+        flex: 1;
+
+        padding:
+            0
+            10px;
+
+        font-size: 12px;
+    }
+
+
+    /* -------------------------
+       Heading
+    -------------------------- */
+
+    h1 {
+        margin-bottom: 26px;
+
+        font-size: 2rem;
+    }
+
+
+    /* -------------------------
+       Fixed controls become
+       regular page controls
+    -------------------------- */
+
+    #peoplePanel {
+        position: static;
+
+        width: 100%;
+        max-width: 360px;
+
+        margin:
+            0
+            auto
+            18px;
+
+        padding: 8px;
+    }
+
+
+    #resetBtn {
+        position: static;
+
+        display: block;
+
+        width: 100%;
+        max-width: 360px;
+
+        margin:
+            10px
+            auto;
+    }
+
+
+    /* -------------------------
+       Action buttons
+    -------------------------- */
+
+    #addIncomeBtn,
+    #addExpenseBtn {
+        display: block;
+
+        width: 100%;
+        max-width: 360px;
+
+        margin:
+            10px
+            auto;
+    }
+
+
+    /* -------------------------
+       Cards
+    -------------------------- */
+
+    .budget-section {
+        margin-top: 26px;
+
+        border-radius: 12px;
+    }
+
+
+    .budget-section h2 {
+        padding:
+            18px;
+
+        font-size: 18px;
+    }
+
+
+    /* -------------------------
+       Tables
+    -------------------------- */
+
+    th,
+    td {
+        padding:
+            13px
+            10px;
+
+        font-size: 13px;
+    }
+
+
+    th {
+        font-size: 10px;
+
+        letter-spacing:
+            0.55px;
+    }
+
+
+    /* -------------------------
+       Modals
+    -------------------------- */
+
+    dialog {
+        width:
+            calc(
+                100% - 24px
+            );
+
+        border-radius: 13px;
+    }
+
+
+    #savingsCalculatorTitle,
+    #modalTitle,
+    #personModalTitle {
+        padding:
+            21px
+            22px
+            18px;
+
+        font-size: 21px;
+    }
+
+
+    #savingsCalculatorForm,
+    #ItemForm,
+    #personForm {
+        padding:
+            21px
+            22px
+            24px;
+    }
+
+
+    .modal-buttons {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    /* -------------------------
+       Summary
+    -------------------------- */
+
+    .allocation-summary {
+        padding:
+            18px;
+
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .page-tabs {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 5px;
+    }
+
+
+    .page-tab {
+        width: 100%;
+    }
+
+
+    h1 {
+        font-size: 1.8rem;
+
+        letter-spacing:
+            -0.7px;
+    }
+
+
+    th:nth-child(2),
+    td:nth-child(2) {
+        font-size: 12px;
+    }
+
+}
